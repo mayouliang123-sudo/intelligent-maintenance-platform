@@ -400,7 +400,13 @@ def page_home():
         | Random Forest | ~20-22 | ~15-17 | ~5s |
         """)
         st.caption("* 传统方法展平 30x17=510 维, CNN-LSTM 保留时序结构")
-        st.info("C-MAPSS 测试集 RUL 标签缺失，传统方法对比基于验证集估计。下载 RUL_FD001.txt 后可获得精确对比。")
+
+        # 根据 RUL 标签文件是否存在显示不同提示
+        rul_fd001_path = os.path.join(PROJECT_ROOT, "data", "cmapss", "RUL_FD001.txt")
+        if os.path.exists(rul_fd001_path):
+            st.success("✅ C-MAPSS 测试集 RUL 标签已就绪，支持精确测试评估。")
+        else:
+            st.info("C-MAPSS 测试集 RUL 标签缺失，传统方法对比基于验证集估计。下载 RUL_FD001.txt 后可获得精确对比。")
 
 
 def page_bearing_diagnosis():

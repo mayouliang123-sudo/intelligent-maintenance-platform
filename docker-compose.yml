@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  platform:
+    build: .
+    container_name: industrial-maintenance-platform
+    ports:
+      - "8501:8501"
+    volumes:
+      # 持久化模型和数据（容器重启不丢失）
+      - ./models:/app/models
+      - ./data:/app/data
+    environment:
+      - PYTHONIOENCODING=utf-8
+      - STREAMLIT_SERVER_HEADLESS=true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

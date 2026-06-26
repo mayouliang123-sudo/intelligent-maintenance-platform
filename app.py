@@ -437,11 +437,11 @@ def page_bearing_diagnosis():
         n_test = len(data['X_test'])
         sample_idx = st.slider("测试样本索引", 0, n_test - 1, 0, key="cwru_sample_idx")
 
-        # 随机样本按钮
-        if st.button("随机选择样本", key="cwru_random"):
-            sample_idx = random.randint(0, n_test - 1)
-            st.session_state['cwru_sample_idx'] = sample_idx
-            st.rerun()
+        # 随机样本按钮（on_click 回调在 widget 渲染前执行，避免 Streamlit 新版冲突）
+        def randomize_sample():
+            st.session_state.cwru_sample_idx = random.randint(0, n_test - 1)
+
+        st.button("随机选择样本", key="cwru_random", on_click=randomize_sample)
 
         # 预测按钮
         predict_btn = st.button("开始诊断", type="primary", use_container_width=True)
@@ -545,9 +545,10 @@ def page_engine_prediction():
             3. 来源: https://github.com/hankroark/Turbofan-Engine-Degradation
             4. 或运行 `python download_fd002.py`
             """)
-            if st.button("切换到 FD001"):
-                st.session_state['cmapss_ds_select'] = "FD001 (单工况)"
-                st.rerun()
+            def switch_to_fd001():
+                st.session_state.cmapss_ds_select = "FD001 (单工况)"
+
+            st.button("切换到 FD001", on_click=switch_to_fd001)
             return
 
     # 加载模型
